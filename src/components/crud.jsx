@@ -102,6 +102,13 @@ export default function Crud() {
     const [title, setTitle] = useState("")
     const [price, setPrice] = useState("")
 
+    const resetForm = () => {
+    setImage("")
+    setTitle("")
+    setPrice("")
+    setEditId(null)
+}
+
     const addProduct = () => {
         let newProduct = {
             id: Date.now(),
@@ -111,6 +118,7 @@ export default function Crud() {
         }
         setProducts([...products, newProduct])
         setOpen(false)
+        resetForm()
     }
 
     const [editId, setEditId] = useState(null)
